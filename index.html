@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronic Asthma — Pharmacist Clinical Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --accent: #2ea8e8;
+    --accent2: #58a6ff;
+    --accent3: #3fb950;
+    --warn: #e3a833;
+    --danger: #f85149;
+    --purple: #bc8cff;
+    --teal: #39d0c4;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #112030 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(46,168,232,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(63,185,80,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(46,168,232,0.15);
+    border: 1px solid rgba(46,168,232,0.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 600px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  /* NAV */
+  .nav-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-strip a {
+    display: inline-block;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-strip a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 40px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 48px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-header .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-left: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--accent2);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .container { padding: 20px; }
+    .hero { padding: 28px 20px; }
+    .hero h1 { font-size: 28px; }
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 8px;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    vertical-align: top;
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* PILLS / BADGES */
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pill-blue { background: rgba(46,168,232,0.15); color: var(--accent); border: 1px solid rgba(46,168,232,0.3); }
+  .pill-green { background: rgba(63,185,80,0.15); color: var(--accent3); border: 1px solid rgba(63,185,80,0.3); }
+  .pill-yellow { background: rgba(227,168,51,0.15); color: var(--warn); border: 1px solid rgba(227,168,51,0.3); }
+  .pill-red { background: rgba(248,81,73,0.15); color: var(--danger); border: 1px solid rgba(248,81,73,0.3); }
+  .pill-purple { background: rgba(188,140,255,0.15); color: var(--purple); border: 1px solid rgba(188,140,255,0.3); }
+  .pill-teal { background: rgba(57,208,196,0.15); color: var(--teal); border: 1px solid rgba(57,208,196,0.3); }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-blue { background: rgba(46,168,232,0.08); border: 1px solid rgba(46,168,232,0.25); }
+  .alert-yellow { background: rgba(227,168,51,0.08); border: 1px solid rgba(227,168,51,0.25); }
+  .alert-red { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.25); }
+  .alert-green { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.25); }
+  .alert strong { display: block; margin-bottom: 3px; }
+
+  /* STEP LIST */
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: rgba(46,168,232,0.2);
+    border: 1px solid rgba(46,168,232,0.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* BULLET LIST */
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .bullet-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 7px;
+  }
+
+  /* DRUG CARD */
+  .drug-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .drug-card-header {
+    background: var(--surface2);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .drug-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .drug-body { padding: 16px 18px; }
+  .drug-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .drug-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* SEVERITY TABLE COLORS */
+  .sev-1 { border-left: 3px solid var(--accent3); }
+  .sev-2 { border-left: 3px solid var(--accent); }
+  .sev-3 { border-left: 3px solid var(--warn); }
+  .sev-4 { border-left: 3px solid var(--danger); }
+
+  /* STEPWISE */
+  .step-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .step-box-header {
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-box-body { padding: 12px 16px; font-size: 13px; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  p { margin-bottom: 10px; color: var(--text); font-size: 13.5px; }
+  strong { color: var(--accent2); }
+  em { color: var(--warn); font-style: normal; font-weight: 600; }
+
+  .footnote {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 8px;
+    padding-left: 8px;
+    border-left: 2px solid var(--border);
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .toc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-item:hover {
+    background: var(--surface2);
+    color: var(--accent);
+    border-color: rgba(46,168,232,0.4);
+  }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Clinical Reference</div>
+  <h1>Chronic <span>Asthma</span><br>Pharmacist Guide</h1>
+  <p>A comprehensive evidence-based clinical reference covering pathophysiology, diagnosis, pharmacotherapy, and patient care strategies for practising pharmacists.</p>
+  <div class="hero-meta">
+    <span>GINA 2024 Guidelines</span>
+    <span>NAEPP EPR-4</span>
+    <span>BTS/SIGN</span>
+    <span>For Pharmacist Use</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-strip">
+  <a href="#overview">Overview</a>
+  <a href="#pathophysiology">Pathophysiology</a>
+  <a href="#risk-factors">Risk Factors</a>
+  <a href="#presentation">Clinical Presentation</a>
+  <a href="#diagnosis">Diagnosis</a>
+  <a href="#severity">Classification</a>
+  <a href="#pharmacotherapy">Pharmacotherapy</a>
+  <a href="#stepwise">Stepwise Therapy</a>
+  <a href="#nondrug">Non-Drug</a>
+  <a href="#monitoring">Monitoring</a>
+  <a href="#discharge">Post-Discharge</a>
+  <a href="#counselling">Patient Education</a>
+  <a href="#special">Special Populations</a>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc-grid">
+    <a href="#overview" class="toc-item"><span class="toc-num">01</span> Overview & Epidemiology</a>
+    <a href="#pathophysiology" class="toc-item"><span class="toc-num">02</span> Pathophysiology</a>
+    <a href="#risk-factors" class="toc-item"><span class="toc-num">03</span> Risk Factors</a>
+    <a href="#presentation" class="toc-item"><span class="toc-num">04</span> Clinical Presentation</a>
+    <a href="#diagnosis" class="toc-item"><span class="toc-num">05</span> Diagnosis & Spirometry</a>
+    <a href="#severity" class="toc-item"><span class="toc-num">06</span> Severity Classification</a>
+    <a href="#pharmacotherapy" class="toc-item"><span class="toc-num">07</span> Pharmacotherapy</a>
+    <a href="#stepwise" class="toc-item"><span class="toc-num">08</span> Stepwise Approach</a>
+    <a href="#nondrug" class="toc-item"><span class="toc-num">09</span> Non-Drug Therapy</a>
+    <a href="#monitoring" class="toc-item"><span class="toc-num">10</span> Monitoring & Outcomes</a>
+    <a href="#discharge" class="toc-item"><span class="toc-num">11</span> Post-Discharge Evaluation</a>
+    <a href="#counselling" class="toc-item"><span class="toc-num">12</span> Patient Education</a>
+    <a href="#special" class="toc-item"><span class="toc-num">13</span> Special Populations</a>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1: OVERVIEW
+  ========================================================== -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(46,168,232,0.15)">🫁</div>
+      <h2>Overview & Epidemiology</h2>
+      <span class="section-num">01</span>
+    </div>
+
+    <p>Asthma is a <strong>chronic heterogeneous inflammatory disease</strong> of the airways, characterised by airway hyperresponsiveness, variable airflow obstruction, and bronchospasm. It is one of the most prevalent non-communicable diseases globally.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Global Burden</div>
+        <ul class="bullet-list">
+          <li>Affects approximately <strong>339 million people</strong> worldwide (WHO)</li>
+          <li>~4,000 deaths attributable to asthma annually in the US alone</li>
+          <li>Ranked among the top 20 causes of years lived with disability</li>
+          <li>Direct and indirect costs exceed <strong>$80 billion/year</strong> in the US</li>
+          <li>Disproportionately affects low- and middle-income countries</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Key Definitions (GINA 2024)</div>
+        <ul class="bullet-list">
+          <li><strong>Well-controlled:</strong> Minimal symptoms, no limitations, no exacerbations</li>
+          <li><strong>Partly controlled:</strong> Daytime symptoms &gt;2×/wk OR any limitation</li>
+          <li><strong>Uncontrolled:</strong> ≥3 features of partly controlled in any week</li>
+          <li><strong>Exacerbation:</strong> Acute or sub-acute worsening requiring step-up</li>
+          <li><strong>Remission:</strong> No symptoms, no medication, normal lung function ≥12 months</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-blue">
+      <div class="alert-icon">ℹ️</div>
+      <div><strong>GINA 2024 Update:</strong> Asthma is now defined as "a heterogeneous disease, usually characterised by chronic airway inflammation." The concept of <em>treatable traits</em> (T2 inflammation, smoking, obesity, anxiety) has replaced a one-size-fits-all phenotype approach.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 2: PATHOPHYSIOLOGY
+  ========================================================== -->
+  <div class="section" id="pathophysiology">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(188,140,255,0.15)">🔬</div>
+      <h2>Pathophysiology</h2>
+      <span class="section-num">02</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Inflammatory Cascade</div>
+        <ul class="bullet-list">
+          <li><strong>Allergen/trigger exposure</strong> → mast cell activation → release of histamine, leukotrienes (LTC4, LTD4), prostaglandins</li>
+          <li><strong>Th2 cytokine axis:</strong> IL-4, IL-5, IL-13 → eosinophil recruitment and IgE production</li>
+          <li><strong>IL-5</strong> drives eosinophil maturation and survival — target for biologics (mepolizumab, benralizumab)</li>
+          <li><strong>IL-13 / IgE</strong> → goblet cell hyperplasia, mucus hypersecretion, airway smooth muscle contraction</li>
+          <li><strong>TSLP, IL-33, IL-25</strong> (epithelial cytokines) initiate the inflammatory cascade — targeted by tezepelumab</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Structural Changes (Airway Remodelling)</div>
+        <ul class="bullet-list">
+          <li>Subepithelial fibrosis and thickening of the basement membrane</li>
+          <li>Airway smooth muscle hypertrophy and hyperplasia</li>
+          <li>Goblet cell metaplasia → mucus plugging</li>
+          <li>Vascular remodelling (angiogenesis)</li>
+          <li>Irreversible airflow limitation — contributes to fixed obstruction in long-standing disease</li>
+          <li>Remodelling is accelerated by <em>uncontrolled inflammation</em> — underscoring the need for ICS</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bronchospasm Mechanisms — Early vs Late Phase</div>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Timing</th><th>Mechanism</th><th>Clinical Feature</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="pill pill-blue">Early</span></td><td>Within 15–30 min of exposure</td><td>Mast cell degranulation → bronchospasm (histamine, LTs)</td><td>Acute wheeze, responds rapidly to SABA</td></tr>
+          <tr><td><span class="pill pill-yellow">Late</span></td><td>4–12 hours post-exposure</td><td>Eosinophil/neutrophil infiltration, cytokine amplification</td><td>Prolonged obstruction, less SABA-responsive, requires ICS</td></tr>
+          <tr><td><span class="pill pill-red">Chronic</span></td><td>Persistent / ongoing</td><td>Remodelling, persistent eosinophilic/neutrophilic inflammation</td><td>Baseline obstruction, reduced reversibility, increased exacerbation risk</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Asthma Endotypes & Phenotypes</div>
+      <p style="margin-bottom:10px;">Understanding the endotype guides biologic selection:</p>
+      <table>
+        <thead>
+          <tr><th>Endotype</th><th>Key Biomarkers</th><th>Characteristics</th><th>Targeted Therapy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>T2-high (eosinophilic)</strong></td><td>Blood eosinophils ≥150–300/μL, FeNO ≥25 ppb, IgE ↑</td><td>Allergic or non-allergic, responds to ICS</td><td>ICS, anti-IL-5, anti-IL-4/13, anti-IgE</td></tr>
+          <tr><td><strong>Allergic asthma</strong></td><td>Total IgE ↑, aeroallergen sensitisation</td><td>Onset in childhood, atopic comorbidities</td><td>Omalizumab, allergen immunotherapy</td></tr>
+          <tr><td><strong>Late-onset eosinophilic</strong></td><td>Blood eosinophils ↑↑, FeNO ↑</td><td>Adult-onset, non-allergic, severe</td><td>Mepolizumab, benralizumab, dupilumab</td></tr>
+          <tr><td><strong>T2-low (neutrophilic/pauci-granulocytic)</strong></td><td>Normal eosinophils and FeNO</td><td>Smoking, obesity, elderly; poor ICS response</td><td>Azithromycin, tiotropium; limited biologic data</td></tr>
+          <tr><td><strong>Exercise-induced</strong></td><td>Positive EIB provocation</td><td>Bronchoconstriction post-exercise</td><td>SABA pre-exercise, LABA, montelukast</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 3: RISK FACTORS
+  ========================================================== -->
+  <div class="section" id="risk-factors">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(248,81,73,0.15)">⚠️</div>
+      <h2>Risk Factors</h2>
+      <span class="section-num">03</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title" style="color:var(--danger)">Host Factors</div>
+        <ul class="bullet-list">
+          <li><strong>Atopy / Genetic predisposition</strong> (strongest risk factor)</li>
+          <li>Personal or family history of eczema, allergic rhinitis, food allergy</li>
+          <li>Female sex (post-puberty)</li>
+          <li>Obesity (BMI ≥30 — 2–3× increased risk)</li>
+          <li>Genetic variants: ORMDL3, IL-33, TSLP gene loci</li>
+          <li>Prematurity and low birth weight</li>
+          <li>Neonatal respiratory infections</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--warn)">Environmental Triggers</div>
+        <ul class="bullet-list">
+          <li>Aeroallergens: house dust mite, cockroach, pet dander, mold, pollen</li>
+          <li>Indoor/outdoor air pollution (PM2.5, ozone, NO₂)</li>
+          <li>Tobacco smoke (active and passive)</li>
+          <li>Occupational sensitisers (isocyanates, flour, latex, wood dust)</li>
+          <li>Viral respiratory infections (rhinovirus, RSV, SARS-CoV-2)</li>
+          <li>Exercise in cold, dry air</li>
+          <li>Gastro-oesophageal reflux disease (GORD)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--purple)">Iatrogenic / Drug-Induced</div>
+        <ul class="bullet-list">
+          <li><strong>NSAIDs / Aspirin</strong> — AERD (Samter's triad): asthma + nasal polyps + aspirin sensitivity</li>
+          <li><strong>Beta-blockers</strong> (including ophthalmic) — absolute caution</li>
+          <li><strong>ACE inhibitors</strong> — cough-related bronchoconstriction</li>
+          <li>Sulfites (food preservatives, some IV formulations)</li>
+          <li>Tartrazine dye (controversial)</li>
+          <li>Metabisulfite-containing nebuliser solutions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-red">
+      <div class="alert-icon">🚨</div>
+      <div><strong>Pharmacist Alert — Drug-Induced Bronchospasm:</strong> Always screen asthmatic patients for NSAIDs, beta-blockers (including eye drops, e.g., timolol), and ACE inhibitors. Recommend alternatives: paracetamol instead of NSAIDs, CCBs or ARBs instead of beta-blockers/ACEi where clinically appropriate.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Risk Factors for Asthma Mortality & Near-Fatal Attacks</div>
+      <table>
+        <thead><tr><th>Category</th><th>Risk Factors</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill pill-red">Medication-related</span></td><td>Overuse of SABA (≥3 canisters/year), inadequate ICS use, recent steroid dose reduction, no written action plan</td></tr>
+          <tr><td><span class="pill pill-yellow">Clinical history</span></td><td>Previous near-fatal asthma, ≥2 hospitalisations or ≥3 ED visits in past year, ever intubated for asthma</td></tr>
+          <tr><td><span class="pill pill-purple">Psychosocial</span></td><td>Non-adherence, psychiatric illness, illicit drug use, low socioeconomic status, poor perception of dyspnoea</td></tr>
+          <tr><td><span class="pill pill-blue">Comorbidities</span></td><td>Uncontrolled GORD, OSA, rhinosinusitis, obesity, food allergy (especially peanut/tree nut)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 4: CLINICAL PRESENTATION
+  ========================================================== -->
+  <div class="section" id="presentation">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(57,208,196,0.15)">🩺</div>
+      <h2>Clinical Presentation</h2>
+      <span class="section-num">04</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Cardinal Symptoms (Variable & Recurrent)</div>
+        <ul class="bullet-list">
+          <li><strong>Wheeze</strong> — expiratory, polyphonic; absence does not exclude asthma ("silent chest" in severe attack)</li>
+          <li><strong>Dyspnoea</strong> — episodic, worse with exertion or exposure to triggers</li>
+          <li><strong>Chest tightness</strong> — often described as "band around chest"</li>
+          <li><strong>Cough</strong> — typically dry/non-productive, nocturnal, or with exercise; "cough-variant asthma" exists</li>
+          <li>Symptoms worse at <strong>night or early morning</strong> — circadian variation in airway tone</li>
+          <li>Symptoms triggered by exercise, cold air, allergens, infections, smoke, strong odours, emotion</li>
+          <li>Symptoms improve spontaneously or with bronchodilator therapy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Physical Examination Findings</div>
+        <ul class="bullet-list">
+          <li>Expiratory wheeze on auscultation (may require forced expiration to elicit)</li>
+          <li>Prolonged expiratory phase</li>
+          <li>Use of accessory muscles (sternocleidomastoid, intercostal) during exacerbations</li>
+          <li>Hyperinflated chest (barrel chest) in long-standing disease</li>
+          <li>Paradoxical pulse (pulsus paradoxus &gt;10 mmHg) — severe attack</li>
+          <li>Cyanosis, altered consciousness — life-threatening</li>
+          <li>Atopic signs: eczema, allergic shiners, Dennie-Morgan lines, nasal polyps</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Assessing Exacerbation Severity — At a Glance</div>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th class="pill pill-green">Mild</th><th class="pill pill-yellow">Moderate</th><th class="pill pill-red">Severe</th><th class="pill pill-red">Life-Threatening</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Speech</td><td>Sentences</td><td>Phrases</td><td>Words only</td><td>Unable to speak</td></tr>
+          <tr><td>RR</td><td>&lt;20/min</td><td>20–30/min</td><td>&gt;30/min</td><td>Exhausted/slow</td></tr>
+          <tr><td>HR</td><td>&lt;100 bpm</td><td>100–120 bpm</td><td>&gt;120 bpm</td><td>Bradycardia</td></tr>
+          <tr><td>SpO₂ (air)</td><td>≥95%</td><td>90–95%</td><td>&lt;90%</td><td>&lt;90%; cyanosis</td></tr>
+          <tr><td>PEF</td><td>&gt;75% best</td><td>50–75% best</td><td>&lt;50% best</td><td>&lt;33% best</td></tr>
+          <tr><td>SABA response</td><td>Good; lasts &gt;4h</td><td>Partial</td><td>Poor</td><td>No response</td></tr>
+          <tr><td>Accessory muscles</td><td>No</td><td>Usually</td><td>Yes</td><td>Paradoxical movement</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 5: DIAGNOSIS
+  ========================================================== -->
+  <div class="section" id="diagnosis">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(63,185,80,0.15)">📋</div>
+      <h2>Diagnosis & Investigations</h2>
+      <span class="section-num">05</span>
+    </div>
+
+    <div class="alert alert-blue">
+      <div class="alert-icon">💡</div>
+      <div><strong>Diagnostic Principle (GINA):</strong> Asthma diagnosis requires documentation of <em>variable expiratory airflow limitation</em> — confirmed by spirometry showing post-bronchodilator reversibility OR positive bronchial provocation OR significant variability in PEF/FEV₁ over time. Diagnosis based on symptoms alone is insufficient.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Spirometry Criteria for Diagnosis</div>
+      <table>
+        <thead><tr><th>Test</th><th>Positive Result</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Post-BD reversibility</strong></td><td>FEV₁ increase ≥12% AND ≥200 mL (after 400 mcg salbutamol)</td><td>Most specific confirmatory test</td></tr>
+          <tr><td><strong>Methacholine challenge</strong></td><td>PC20 ≤8 mg/mL (or ≤16 mg/mL depending on protocol)</td><td>High sensitivity; use when baseline spirometry normal</td></tr>
+          <tr><td><strong>Serial PEF monitoring</strong></td><td>Diurnal variation &gt;10% over 2 weeks</td><td>Useful in occupational asthma diagnosis</td></tr>
+          <tr><td><strong>Exercise challenge</strong></td><td>FEV₁ fall ≥10% from baseline post-exercise</td><td>Used when EIB is suspected</td></tr>
+          <tr><td><strong>Spontaneous variation</strong></td><td>FEV₁ change ≥12% + 200 mL between visits</td><td>Especially after respiratory infection or viral illness</td></tr>
+        </tbody>
+      </table>
+      <div class="footnote">BD = Bronchodilator | PEF = Peak Expiratory Flow | EIB = Exercise-Induced Bronchoconstriction | FEV₁ = Forced Expiratory Volume in 1 second</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Adjunctive Investigations</div>
+        <ul class="bullet-list">
+          <li><strong>FeNO (Fractional exhaled NO):</strong> &gt;25 ppb suggests eosinophilic airway inflammation — predicts ICS response and guides biologic selection</li>
+          <li><strong>Blood eosinophil count:</strong> &gt;150–300 cells/μL — T2 marker, guides biologic eligibility</li>
+          <li><strong>Total & specific IgE:</strong> elevated in allergic asthma; required for omalizumab dosing</li>
+          <li><strong>Skin prick testing / RAST:</strong> identifies allergen sensitisation</li>
+          <li><strong>Chest X-ray:</strong> usually normal; rule out pneumothorax, pneumonia, foreign body during exacerbation</li>
+          <li><strong>CT thorax:</strong> assess for bronchiectasis, mucus plugging, hyperinflation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Differential Diagnosis — "Rule Out" Checklist</div>
+        <ul class="bullet-list">
+          <li><strong>COPD</strong> — smoker, fixed obstruction, &lt;12% reversibility</li>
+          <li><strong>Vocal cord dysfunction (VCD/PVFM)</strong> — inspiratory wheeze, normal spirometry</li>
+          <li><strong>Heart failure</strong> — "cardiac asthma"; orthopnoea, S3, BNP ↑</li>
+          <li><strong>Allergic bronchopulmonary aspergillosis (ABPA)</strong></li>
+          <li><strong>Eosinophilic granulomatosis with polyangiitis (EGPA / Churg-Strauss)</strong></li>
+          <li><strong>ACE inhibitor cough</strong></li>
+          <li><strong>Tracheal/bronchial obstruction</strong> — foreign body, tumour</li>
+          <li><strong>Hyperventilation syndrome</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GINA Diagnostic Algorithm — Key Steps</div>
+      <ol class="step-list">
+        <li>Elicit symptom history: frequency, variability, triggers, nocturnal pattern, response to treatment</li>
+        <li>Perform spirometry with post-bronchodilator reversibility test (FEV₁, FVC, FEV₁/FVC)</li>
+        <li>If spirometry inconclusive → bronchial provocation (methacholine, mannitol, exercise) or serial PEF monitoring</li>
+        <li>Assess current symptom control (GINA control questionnaire or ACQ/ACT score)</li>
+        <li>Identify risk factors for poor outcomes and risk factors for exacerbation</li>
+        <li>Determine inflammatory phenotype (FeNO, blood eosinophils, IgE) — especially for severe asthma</li>
+        <li>Assess comorbidities: GORD, rhinitis, OSA, obesity, anxiety/depression</li>
+        <li>Classify severity once patient has been on regular controller therapy ≥3 months</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 6: SEVERITY CLASSIFICATION
+  ========================================================== -->
+  <div class="section" id="severity">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(227,168,51,0.15)">📊</div>
+      <h2>Severity Classification & Control Assessment</h2>
+      <span class="section-num">06</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GINA Severity Classification (Retrospective — Based on Treatment Required)</div>
+      <table>
+        <thead><tr><th>Severity</th><th>Treatment Step</th><th>Characteristics</th></tr></thead>
+        <tbody>
+          <tr class="sev-1"><td><span class="pill pill-green">Mild</span></td><td>Steps 1–2</td><td>Well-controlled on as-needed low-dose ICS-formoterol or low-dose ICS + SABA PRN</td></tr>
+          <tr class="sev-2"><td><span class="pill pill-blue">Moderate</span></td><td>Steps 3–4</td><td>Well-controlled on low-to-medium dose ICS-LABA</td></tr>
+          <tr class="sev-3"><td><span class="pill pill-yellow">Severe</span></td><td>Steps 4–5</td><td>Requires high-dose ICS-LABA to maintain control, OR uncontrolled despite this regimen</td></tr>
+          <tr class="sev-4"><td><span class="pill pill-red">Difficult-to-treat / Refractory</span></td><td>Step 5</td><td>Uncontrolled despite Step 4–5 treatment after addressing modifiable factors (adherence, inhaler technique, comorbidities)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">GINA Symptom Control — Assessment Tool</div>
+        <p>In the past <strong>4 weeks</strong>, has the patient had:</p>
+        <table>
+          <thead><tr><th>Question</th><th>Yes</th></tr></thead>
+          <tbody>
+            <tr><td>Daytime asthma symptoms more than twice a week?</td><td>□</td></tr>
+            <tr><td>Any night waking due to asthma?</td><td>□</td></tr>
+            <tr><td>Reliever used for symptoms more than twice a week?</td><td>□</td></tr>
+            <tr><td>Any activity limitation due to asthma?</td><td>□</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;">
+          <span class="pill pill-green">None = Well-controlled</span>&nbsp;
+          <span class="pill pill-yellow">1–2 = Partly controlled</span>&nbsp;
+          <span class="pill pill-red">3–4 = Uncontrolled</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Validated Asthma Control Scores</div>
+        <ul class="bullet-list">
+          <li><strong>Asthma Control Test (ACT):</strong> 5 questions, max 25; ≤19 = inadequate control; widely used for adults ≥12 yrs</li>
+          <li><strong>Asthma Control Questionnaire (ACQ-5/6/7):</strong> Score ≤0.75 = well-controlled; ≥1.5 = poorly controlled</li>
+          <li><strong>Childhood ACT (cACT):</strong> 7 questions for children 4–11 yrs; ≤19 = poorly controlled</li>
+          <li><strong>ATAQ:</strong> Asthma Therapy Assessment Questionnaire — useful in clinical practice</li>
+          <li>All validated tools perform similarly — choose one and use it consistently</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 7: PHARMACOTHERAPY
+  ========================================================== -->
+  <div class="section" id="pharmacotherapy">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(63,185,80,0.15)">💊</div>
+      <h2>Pharmacotherapy</h2>
+      <span class="section-num">07</span>
+    </div>
+
+    <div class="alert alert-green">
+      <div class="alert-icon">✅</div>
+      <div><strong>Pharmacist Role:</strong> Medication therapy management in asthma includes selecting optimal inhalers, ensuring correct technique, counselling on adherence, reviewing for drug interactions and adverse effects, and supporting step-up/step-down decisions in collaboration with the prescriber.</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:'Playfair Display',serif; color:var(--accent2); margin-bottom:16px;">A. Reliever (Rescue) Medications</h3>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Short-Acting Beta-2 Agonists (SABAs)</div>
+        <span class="pill pill-blue">First-line Reliever</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Salbutamol (albuterol), Levalbuterol, Terbutaline</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Stimulate β₂-adrenergic receptors on bronchial smooth muscle → cAMP↑ → relaxation. Onset: 5 min, duration 4–6 h</span></div>
+        <div class="drug-row"><span class="drug-label">Dosing</span><span>MDI: 2 puffs (200 mcg salbutamol) PRN. Max: 2 puffs q4–6h without medical review. Nebulised: 2.5–5 mg (can repeat q20 min × 3 in acute setting)</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Tremor, tachycardia, hypokalaemia (high doses), hypomagnesaemia, prolonged QTc (especially IV salbutamol); tachyphylaxis with overuse</span></div>
+        <div class="drug-row"><span class="drug-label">⚠️ GINA 2024</span><span><em>SABA-only therapy is no longer recommended.</em> SABA alone without ICS increases exacerbation risk and asthma death. ICS-formoterol as needed is now preferred (Step 1). SABA overuse (≥3 canisters/year) is a mortality risk factor.</span></div>
+        <div class="drug-row"><span class="drug-label">Interactions</span><span>Beta-blockers (antagonism — avoid), MAOIs (hypertensive crisis risk), QTc-prolonging drugs</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Short-Acting Muscarinic Antagonists (SAMAs)</div>
+        <span class="pill pill-teal">Acute Add-on</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agent</span><span>Ipratropium bromide (Atrovent)</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Competitive antagonist of muscarinic receptors (M1, M3) → reduces acetylcholine-mediated bronchoconstriction</span></div>
+        <div class="drug-row"><span class="drug-label">Use</span><span>Added to SABA in acute exacerbations (reduces hospitalisations by ~25%). Not a maintenance therapy. Onset 15 min, duration 4–6 h</span></div>
+        <div class="drug-row"><span class="drug-label">Dosing</span><span>MDI: 2 puffs (40 mcg) q6h. Nebulised: 0.5 mg q20 min × 3 doses (acute); typically combined with salbutamol as Duovent/Combivent</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Dry mouth, urinary retention (caution in BPH), blurred vision if nebuliser solution contacts eyes, constipation</span></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:'Playfair Display',serif; color:var(--accent2); margin-bottom:16px;">B. Controller (Maintenance) Medications</h3>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Inhaled Corticosteroids (ICS)</div>
+        <span class="pill pill-green">Cornerstone of Therapy</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Beclometasone (BDP), Budesonide, Fluticasone propionate (FP), Fluticasone furoate (FF), Mometasone, Ciclesonide</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Bind glucocorticoid receptors → suppress NF-κB → ↓ cytokine/chemokine production; reduce airway eosinophilia, vascular permeability, mucus secretion</span></div>
+        <div class="drug-row"><span class="drug-label">Benefits</span><span>Reduce exacerbations by 50–60%, improve FEV₁, reduce FeNO, prevent airway remodelling. <em>The most effective maintenance medication available.</em></span></div>
+        <div class="drug-row"><span class="drug-label">Dosing</span><span>See ICS dose equivalence table below. Generally BD or OD (FF, mometasone, ciclesonide)</span></div>
+        <div class="drug-row"><span class="drug-label">Local ADRs</span><span>Oropharyngeal candidiasis, dysphonia (hoarseness), throat irritation, cough — minimised by spacer use and rinsing mouth after</span></div>
+        <div class="drug-row"><span class="drug-label">Systemic ADRs</span><span>Adrenal suppression (high dose/prolonged), reduced growth velocity in children (low dose — minimal), bone density loss, bruising, cataracts (rare at low doses)</span></div>
+        <div class="drug-row"><span class="drug-label">Counselling</span><span>Must rinse mouth and gargle after each use. Use a spacer with MDI to increase deposition and reduce systemic absorption. Do NOT stop abruptly — requires gradual weaning if stepping down.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ICS Dose Equivalence Table (Adults) — BDP CFC Equivalents</div>
+      <table>
+        <thead><tr><th>ICS</th><th>Low Dose (mcg/day)</th><th>Medium Dose (mcg/day)</th><th>High Dose (mcg/day)</th></tr></thead>
+        <tbody>
+          <tr><td>Beclometasone dipropionate (CFC)</td><td>200–500</td><td>500–1000</td><td>&gt;1000</td></tr>
+          <tr><td>Beclometasone dipropionate (HFA/pMDI)</td><td>100–200</td><td>200–400</td><td>&gt;400</td></tr>
+          <tr><td>Budesonide (DPI)</td><td>200–400</td><td>400–800</td><td>&gt;800</td></tr>
+          <tr><td>Ciclesonide (HFA pMDI)</td><td>80–160</td><td>160–320</td><td>&gt;320</td></tr>
+          <tr><td>Fluticasone propionate (DPI or HFA)</td><td>100–250</td><td>250–500</td><td>&gt;500</td></tr>
+          <tr><td>Fluticasone furoate (DPI)</td><td>100</td><td>—</td><td>200</td></tr>
+          <tr><td>Mometasone furoate (DPI)</td><td>110–220</td><td>220–440</td><td>&gt;440</td></tr>
+        </tbody>
+      </table>
+      <div class="footnote">HFA = Hydrofluoroalkane | DPI = Dry Powder Inhaler | CFC = Chlorofluorocarbon (older formulation) | Potency varies significantly between agents — do NOT assume dose equivalence across devices</div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Long-Acting Beta-2 Agonists (LABAs)</div>
+        <span class="pill pill-blue">Add-on to ICS — Never as Monotherapy</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Salmeterol, Formoterol, Indacaterol (combined with ICS only)</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Long-acting β₂ agonist → prolonged bronchodilation (12–24 h). Formoterol also has rapid onset (suitable for MART regimen)</span></div>
+        <div class="drug-row"><span class="drug-label">⚠️ Black Box Warning</span><span>LABAs must NEVER be used as monotherapy in asthma — associated with increased asthma mortality (SMART trial). Always co-administered with ICS, either as a separate inhaler or fixed-dose combination (FDC).</span></div>
+        <div class="drug-row"><span class="drug-label">FDC Products</span><span>Seretide/Advair (FP/salmeterol), Symbicort (budesonide/formoterol), Fostair (BDP/formoterol), Relvar/Breo (FF/vilanterol — OD), Dulera (mometasone/formoterol)</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Tremor, palpitations, hypokalaemia, prolonged QTc. Salmeterol: no rescue use (slow onset). Formoterol: can be used as rescue (fast onset — basis of MART)</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">MART Strategy — Maintenance and Reliever Therapy</div>
+        <span class="pill pill-purple">GINA Preferred at Steps 3–4</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Definition</span><span>Use of low-dose ICS-formoterol (e.g., budesonide/formoterol 200/6 mcg, or BDP/formoterol 100/6 mcg) as BOTH regular maintenance AND as-needed reliever in a single inhaler</span></div>
+        <div class="drug-row"><span class="drug-label">Rationale</span><span>Provides extra anti-inflammatory cover (ICS) at the time of symptoms, reducing exacerbation risk more than fixed-dose ICS-LABA + SABA. Requires formoterol (fast-acting LABA) — NOT suitable with salmeterol/vilanterol</span></div>
+        <div class="drug-row"><span class="drug-label">Evidence</span><span>Reduces severe exacerbations by ~30–45% vs SABA-based rescue. GINA 2024 recommends ICS-formoterol PRN at Step 1 and MART at Steps 3–4</span></div>
+        <div class="drug-row"><span class="drug-label">Max doses</span><span>Symbicort MART: max 8 puffs/day (maintenance + reliever). Patients using &gt;8 puffs/day on &gt;2 days/week need medical review</span></div>
+        <div class="drug-row"><span class="drug-label">Counselling</span><span>Patients must understand this is <em>one inhaler for two purposes</em> — do not also prescribe a separate SABA unless explicitly directed. Reinforce that extra reliever doses count toward daily ICS exposure.</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Long-Acting Muscarinic Antagonists (LAMAs)</div>
+        <span class="pill pill-teal">Add-on at Step 4–5</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Tiotropium (Spiriva Respimat — approved for asthma), Umeclidinium (off-label), Glycopyrronium (off-label)</span></div>
+        <div class="drug-row"><span class="drug-label">Evidence</span><span>Tiotropium 5 mcg OD as add-on to ICS-LABA improves FEV₁ and time to first exacerbation in adults with poorly controlled asthma. Particularly useful in T2-low phenotype, smokers, elderly, and obesity-related asthma</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Dry mouth (most common), urinary retention (caution BPH), constipation, tachycardia (anticholinergic). Avoid in narrow-angle glaucoma (or use with caution — ensure not sprayed in eyes)</span></div>
+        <div class="drug-row"><span class="drug-label">Dosing</span><span>Tiotropium Respimat: 2 puffs (5 mcg total) once daily at same time each day</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Leukotriene Receptor Antagonists (LTRAs)</div>
+        <span class="pill pill-yellow">Alternative / Add-on</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Montelukast (most common), Zafirlukast</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Block CysLT1 receptors → reduce bronchoconstriction, mucus secretion, airway oedema caused by leukotrienes. Oral, OD dosing (montelukast)</span></div>
+        <div class="drug-row"><span class="drug-label">Indications</span><span>Alternative Step 2 controller (inferior to ICS but useful in patients who cannot/will not use inhalers). Add-on at Steps 3–4. Particularly useful in aspirin-exacerbated respiratory disease (AERD), exercise-induced bronchoconstriction, and concomitant allergic rhinitis</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Generally well-tolerated. <em>⚠️ Black Box Warning (FDA 2020): Neuropsychiatric events</em> — including agitation, depression, suicidal ideation, hallucinations (especially in children). Discuss risk/benefit. Recommend taking at bedtime.</span></div>
+        <div class="drug-row"><span class="drug-label">Dosing</span><span>Adults: montelukast 10 mg PO OD (evening). Children 6–14: 5 mg OD. Children 2–5: 4 mg OD (granules or chewable). Zafirlukast: 20 mg BD (take on empty stomach)</span></div>
+        <div class="drug-row"><span class="drug-label">Interactions</span><span>Zafirlukast: CYP2C9 inhibitor (↑ warfarin levels — INR monitoring). Montelukast: CYP3A4 substrate (gemfibrozil, rifampicin interactions)</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Systemic Corticosteroids (OCS)</div>
+        <span class="pill pill-red">Acute Exacerbations / Step 5</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Prednisolone (oral — preferred), Methylprednisolone (IV), Hydrocortisone (IV/IM), Dexamethasone (alternative short course)</span></div>
+        <div class="drug-row"><span class="drug-label">Acute dosing</span><span>Prednisolone 40–50 mg/day PO × 5–7 days (adults); 1–2 mg/kg/day (max 40 mg) in children × 3–5 days. IV methylprednisolone: 80–125 mg q6–8h in severe attacks</span></div>
+        <div class="drug-row"><span class="drug-label">Dexamethasone</span><span>0.3 mg/kg daily × 2 days as equivalent alternative — improved adherence in short-course paediatric treatment</span></div>
+        <div class="drug-row"><span class="drug-label">Chronic OCS</span><span>Step 5 (lowest effective dose, alternate-day if possible). Associated with significant toxicity — triggers biologic evaluation to reduce/eliminate OCS use</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs (chronic use)</span><span>Weight gain, hyperglycaemia, HPA axis suppression, osteoporosis, cataracts/glaucoma, hypertension, mood disturbance, peptic ulceration, immunosuppression, adrenal insufficiency on withdrawal</span></div>
+        <div class="drug-row"><span class="drug-label">Monitoring (chronic)</span><span>FBG/HbA1c, BP, bone density (DEXA scan), BMD supplementation (calcium + vitamin D), ophthalmic review. Steroid card / Medic-Alert bracelet for prolonged use</span></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <div class="drug-name">Methylxanthines</div>
+        <span class="pill pill-purple">Adjunct (Narrow Therapeutic Index)</span>
+      </div>
+      <div class="drug-body">
+        <div class="drug-row"><span class="drug-label">Agents</span><span>Theophylline (oral SR), Aminophylline (IV)</span></div>
+        <div class="drug-row"><span class="drug-label">MOA</span><span>Inhibit PDE III/IV → bronchodilation; anti-inflammatory effect via HDAC2 activation (low dose); inhibit adenosine receptors</span></div>
+        <div class="drug-row"><span class="drug-label">Use</span><span>Third-line add-on (Step 4–5) where ICS-LABA inadequate. Largely superseded by biologics. IV aminophylline: reserved for ICU/severe exacerbations unresponsive to other therapy</span></div>
+        <div class="drug-row"><span class="drug-label">Target level</span><span>Therapeutic plasma level: <strong>10–20 mg/L</strong> (5–15 mg/L for anti-inflammatory effect). Narrow therapeutic index — mandatory drug level monitoring</span></div>
+        <div class="drug-row"><span class="drug-label">ADRs</span><span>Nausea, vomiting, headache (early); arrhythmias, seizures (toxicity — levels &gt;20 mg/L). GI disturbance dose-related</span></div>
+        <div class="drug-row"><span class="drug-label">⚠️ Interactions</span><span>CYP1A2 substrate: ciprofloxacin, macrolides, cimetidine ↑ levels (toxicity risk). Rifampicin, phenytoin, smoking ↓ levels. <em>Always check interactions before prescribing or dispensing concomitant medications.</em></span></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:'Playfair Display',serif; color:var(--accent2); margin-bottom:16px;">C. Biologics (Targeted Therapy — Step 5)</h3>
+
+    <div class="alert alert-yellow">
+      <div class="alert-icon">📌</div>
+      <div><strong>Biologic Selection Criteria:</strong> All biologics require <em>severe uncontrolled asthma</em> (≥2 severe exacerbations/year or continuous OCS use) despite optimised Step 4 therapy, with confirmed adherence and correct inhaler technique. Biomarker profiling is essential for appropriate selection.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Biologic Agent Comparison</div>
+      <table>
+        <thead><tr><th>Biologic</th><th>Target</th><th>Biomarker Criteria</th><th>Route/Freq</th><th>Key ADRs</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Omalizumab (Xolair)</strong></td><td>Anti-IgE</td><td>IgE 30–1500 IU/mL, confirmed allergy sensitisation</td><td>SC q2–4wk (weight/IgE-based dosing)</td><td>Injection site reactions, anaphylaxis (observe 30–60 min post-dose)</td></tr>
+          <tr><td><strong>Mepolizumab (Nucala)</strong></td><td>Anti-IL-5</td><td>Blood eos ≥150 cells/μL at initiation (≥300 preferred)</td><td>SC 100 mg q4wk</td><td>Injection site reactions, headache, herpes zoster reactivation</td></tr>
+          <tr><td><strong>Reslizumab (Cinqair)</strong></td><td>Anti-IL-5</td><td>Blood eos ≥400 cells/μL</td><td>IV 3 mg/kg q4wk</td><td>Anaphylaxis (0.3%), muscle pain, oropharyngeal pain</td></tr>
+          <tr><td><strong>Benralizumab (Fasenra)</strong></td><td>Anti-IL-5Rα</td><td>Blood eos ≥300 cells/μL</td><td>SC 30 mg q4wk × 3, then q8wk</td><td>Injection site reactions, pharyngitis, headache</td></tr>
+          <tr><td><strong>Dupilumab (Dupixent)</strong></td><td>Anti-IL-4Rα (blocks IL-4 + IL-13)</td><td>Eos ≥150/μL OR FeNO ≥25 ppb; also for OCS-dependent or comorbid atopic dermatitis</td><td>SC 200–300 mg q2wk</td><td>Injection site reactions, conjunctivitis, eosinophilia (transient), herpes infections</td></tr>
+          <tr><td><strong>Tezepelumab (Tezspire)</strong></td><td>Anti-TSLP (upstream)</td><td>No biomarker threshold — broadest eligibility; effective regardless of eosinophil count</td><td>SC 210 mg q4wk</td><td>Pharyngitis, arthralgia, injection site reactions; generally well-tolerated</td></tr>
+          <tr><td><strong>Itepekimab (Regn3500)</strong></td><td>Anti-IL-33</td><td>Non-smoking, T2-high; Phase 3 data in non-smokers</td><td>SC q2wk (investigational/limited)</td><td>Injection site reactions, URTI</td></tr>
+        </tbody>
+      </table>
+      <div class="footnote">Eos = blood eosinophils | FeNO = Fractional exhaled nitric oxide | TSLP = Thymic stromal lymphopoietin | IL-5Rα = IL-5 receptor alpha | OCS-sparing effect is a key treatment goal with all biologics</div>
+    </div>
+
+    <div class="alert alert-blue">
+      <div class="alert-icon">💡</div>
+      <div><strong>Tezepelumab advantage:</strong> As an anti-TSLP antibody acting upstream of the inflammatory cascade, tezepelumab is the only biologic with demonstrated efficacy across all asthma phenotypes, including T2-low (low eosinophil, low FeNO). Consider in patients who don't fit T2-high criteria.</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="font-family:'Playfair Display',serif; color:var(--accent2); margin-bottom:16px;">D. Acute Exacerbation — Emergency Pharmacotherapy</h3>
+
+    <div class="card">
+      <div class="card-title">Emergency Treatment Algorithm</div>
+      <ol class="step-list">
+        <li><strong>Supplemental oxygen</strong> — target SpO₂ 93–95% (94–98% in children). Avoid uncontrolled high-flow O₂ (↑ hypercapnia risk in brittle asthma)</li>
+        <li><strong>SABA (salbutamol)</strong> — 4–8 puffs via spacer q20 min × 1 hour OR nebulised 2.5–5 mg q20 min × 3; continuous nebulisation in severe attacks</li>
+        <li><strong>Ipratropium bromide</strong> — add to SABA in moderate–severe attacks; 0.5 mg nebulised q20 min × 3 → reduces hospitalisation rate</li>
+        <li><strong>Systemic corticosteroids</strong> — prednisolone 40–50 mg PO or IV methylprednisolone 80–125 mg; initiate within 1 hour of presentation</li>
+        <li><strong>IV magnesium sulphate</strong> — 2 g IV over 20 min in severe/life-threatening attacks not responding to initial therapy; reduces hospitalisation; mechanism: Ca²⁺ antagonism → smooth muscle relaxation</li>
+        <li><strong>Heliox (70:30 helium:oxygen)</strong> — reduces turbulent flow; consider in severe/near-fatal attacks as bridge to mechanical ventilation</li>
+        <li><strong>IV aminophylline</strong> — loading dose 5 mg/kg over 20 min (omit if on oral theophylline), then maintenance 0.5–0.9 mg/kg/h; monitor levels and ECG</li>
+        <li><strong>IV salbutamol / terbutaline</strong> — reserved for patients unable to use inhaled therapy; loading dose 15 mcg/kg over 10 min, then infusion</li>
+        <li><strong>Non-invasive ventilation (NIV) / intubation</strong> — for respiratory failure; involve ICU early in life-threatening cases</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 8: STEPWISE
+  ========================================================== -->
+  <div class="section" id="stepwise">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(188,140,255,0.15)">📈</div>
+      <h2>GINA Stepwise Management (Adults ≥12 yrs)</h2>
+      <span class="section-num">08</span>
+    </div>
+
+    <div class="alert alert-blue">
+      <div class="alert-icon">🔑</div>
+      <div><strong>Principle:</strong> Adjust treatment up or down based on symptom control and risk factors. Confirm adherence and correct inhaler technique BEFORE stepping up. Review every 1–3 months. Step down after ≥3 months of good control (reduce ICS by 25–50% at a time).</div>
+    </div>
+
+    <div class="step-box sev-1">
+      <div class="step-box-header" style="background:rgba(63,185,80,0.1); color:var(--accent3);">
+        <span class="pill pill-green">STEP 1</span> Mild Intermittent Asthma
+      </div>
+      <div class="step-box-body">
+        <strong>Preferred:</strong> As-needed low-dose ICS-formoterol (e.g., budesonide/formoterol 200/6 mcg PRN)<br>
+        <strong>Alternative:</strong> As-needed SABA + take ICS whenever SABA is taken (ICS taken together with SABA reliever)<br>
+        <em>Note: SABA-only therapy is no longer recommended by GINA 2024 — always couple with ICS</em>
+      </div>
+    </div>
+
+    <div class="step-box sev-1">
+      <div class="step-box-header" style="background:rgba(46,168,232,0.1); color:var(--accent);">
+        <span class="pill pill-blue">STEP 2</span> Mild Persistent Asthma
+      </div>
+      <div class="step-box-body">
+        <strong>Preferred:</strong> Low-dose ICS (regular daily) + SABA PRN <em>OR</em> as-needed low-dose ICS-formoterol<br>
+        <strong>Alternatives:</strong> Montelukast (LTRA) — inferior to ICS; theophylline low-dose (not preferred);<br>
+        Low-dose ICS taken whenever SABA taken (BATEMAN approach)
+      </div>
+    </div>
+
+    <div class="step-box sev-2">
+      <div class="step-box-header" style="background:rgba(88,166,255,0.1); color:var(--accent2);">
+        <span class="pill pill-blue">STEP 3</span> Moderate Persistent Asthma
+      </div>
+      <div class="step-box-body">
+        <strong>Preferred:</strong> Low-dose ICS-formoterol MART <em>OR</em> low-dose ICS-LABA (fixed combination) + SABA PRN<br>
+        <strong>Alternatives:</strong> Medium-dose ICS + SABA; low-dose ICS + LTRA + SABA<br>
+        <em>Consider LAMA add-on (tiotropium) if persistent symptoms despite ICS-LABA</em>
+      </div>
+    </div>
+
+    <div class="step-box sev-3">
+      <div class="step-box-header" style="background:rgba(227,168,51,0.1); color:var(--warn);">
+        <span class="pill pill-yellow">STEP 4</span> Severe Persistent Asthma
+      </div>
+      <div class="step-box-body">
+        <strong>Preferred:</strong> Medium-to-high dose ICS-formoterol MART <em>OR</em> medium–high dose ICS-LABA + SABA PRN<br>
+        <strong>Preferred add-on:</strong> Tiotropium (LAMA) as add-on to ICS-LABA<br>
+        <strong>Alternatives:</strong> High-dose ICS + SABA; add LTRA or low-dose theophylline; refer to specialist for phenotyping<br>
+        <em>Assess modifiable risk factors: smoking, technique, adherence, allergen exposure, comorbidities before stepping up</em>
+      </div>
+    </div>
+
+    <div class="step-box sev-4">
+      <div class="step-box-header" style="background:rgba(248,81,73,0.1); color:var(--danger);">
+        <span class="pill pill-red">STEP 5</span> Very Severe / Refractory Asthma
+      </div>
+      <div class="step-box-body">
+        <strong>Preferred add-ons:</strong> Biologic therapy based on phenotype (see table above)<br>
+        — T2-high + IgE: Omalizumab<br>
+        — T2-high + eosinophilic: Mepolizumab, Benralizumab, Reslizumab, Dupilumab<br>
+        — T2-low or any phenotype: Tezepelumab<br>
+        — Atopic dermatitis + asthma: Dupilumab<br>
+        <strong>OCS:</strong> Lowest effective dose alternate-day if biologics not available/not responded<br>
+        <em>Refer to severe asthma multidisciplinary service. Confirm adherence (electronic monitoring, FeNO suppression test, etc.)</em>
+      </div>
+    </div>
+
+    <div class="alert alert-yellow">
+      <div class="alert-icon">⚠️</div>
+      <div><strong>Stepping Down:</strong> After ≥3 months of good control on current step, consider step-down. Reduce ICS dose by 25–50% every 3 months. Do NOT stop ICS completely in most patients (significant relapse risk). Discontinue add-ons one at a time. Review after each step-down. Avoid step-down during winter, respiratory infections, or pregnancy.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 9: NON-DRUG
+  ========================================================== -->
+  <div class="section" id="nondrug">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(57,208,196,0.15)">🌿</div>
+      <h2>Non-Pharmacological Therapy</h2>
+      <span class="section-num">09</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Allergen & Trigger Avoidance</div>
+        <ul class="bullet-list">
+          <li>House dust mite reduction: impermeable mattress/pillow covers, wash bedding ≥60°C weekly, reduce humidity &lt;50%</li>
+          <li>Pet dander: avoidance most effective; HEPA air filters; regular pet washing (limited evidence)</li>
+          <li>Mold: fix leaks, use dehumidifiers, bleach-clean bathroom, avoid indoor plants in bedrooms</li>
+          <li>Cockroach: pest control, seal food, remove organic waste promptly</li>
+          <li>Pollen: close windows during high pollen season; monitor pollen count; sunglasses outdoors</li>
+          <li>Occupational exposures: identify and eliminate/reduce where possible; consider relocation</li>
+          <li>Strong chemical fumes, perfumes, cleaning products, paints — avoid or ventilate</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Lifestyle Modifications</div>
+        <ul class="bullet-list">
+          <li><strong>Smoking cessation:</strong> reduces exacerbation frequency and improves ICS responsiveness; offer NRT, varenicline, bupropion</li>
+          <li><strong>Weight loss:</strong> 5–10% weight loss in obese patients significantly improves control (↓ OCS requirement, ↑ FEV₁)</li>
+          <li><strong>Exercise:</strong> Regular aerobic exercise improves lung function, reduces hyperresponsiveness. Pre-medicate with SABA for EIB</li>
+          <li><strong>GORD management:</strong> PPI therapy if symptomatic reflux-triggered asthma</li>
+          <li><strong>Stress & emotional management:</strong> CBT, mindfulness — anxiety exacerbates asthma</li>
+          <li><strong>Avoid cold, dry air:</strong> wear scarf over mouth/nose in cold weather; breathe through nose</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Allergen Immunotherapy (AIT)</div>
+        <ul class="bullet-list">
+          <li><strong>Subcutaneous immunotherapy (SCIT):</strong> desensitisation to specific allergen(s) — effective for allergic asthma in selected patients; requires allergy specialist supervision</li>
+          <li><strong>Sublingual immunotherapy (SLIT):</strong> increasingly preferred (home-administered); effective for HDM-sensitised asthma</li>
+          <li>Reduces exacerbations, ICS use, and disease progression; may alter natural history</li>
+          <li>Requires 3–5 year course for lasting benefit</li>
+          <li>Contraindicated in: uncontrolled asthma (FEV₁ &lt;70%), significant cardiovascular disease, beta-blocker use</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Respiratory Physiotherapy & Devices</div>
+        <ul class="bullet-list">
+          <li><strong>Buteyko Breathing Technique:</strong> reduces hyperventilation, may reduce symptom burden; evidence supports reduction in SABA use</li>
+          <li><strong>Pursed-lip breathing:</strong> reduces dyspnoea and air trapping during exacerbations</li>
+          <li><strong>Diaphragmatic breathing:</strong> improves ventilatory efficiency</li>
+          <li><strong>Spacer devices:</strong> mandatory for pMDI in all ages — increases lung deposition from ~15% to ~35%, reduces oropharyngeal deposition</li>
+          <li><strong>Nebulisers:</strong> for patients unable to use pMDI/DPI (young children, severe exacerbations, elderly)</li>
+          <li><strong>Bronchial thermoplasty:</strong> interventional bronchoscopic procedure — reduces airway smooth muscle mass; approved for severe refractory asthma ≥18 yrs not controlled on ICS-LABA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Vaccination</div>
+      <ul class="bullet-list">
+        <li><strong>Influenza vaccine:</strong> annual — reduces asthma exacerbation risk (viral URTIs are the most common exacerbation trigger)</li>
+        <li><strong>COVID-19 vaccine:</strong> recommended — SARS-CoV-2 a major exacerbation trigger</li>
+        <li><strong>Pneumococcal vaccine (PCV/PPSV23):</strong> recommended in adults with severe asthma, OCS-dependent asthma, or significant comorbidities</li>
+        <li><strong>RSV vaccine (Abrysvo, Arexvy):</strong> recommended for adults ≥60 and high-risk individuals including severe asthma</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 10: MONITORING
+  ========================================================== -->
+  <div class="section" id="monitoring">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(227,168,51,0.15)">📏</div>
+      <h2>Clinical Monitoring Parameters</h2>
+      <span class="section-num">10</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Routine Monitoring (At Each Clinic Visit)</div>
+      <table>
+        <thead><tr><th>Parameter</th><th>Method</th><th>Target / Threshold</th><th>Frequency</th></tr></thead>
+        <tbody>
+          <tr><td>Symptom Control</td><td>ACT, ACQ-5, or GINA control questionnaire</td><td>ACT ≥20 / ACQ ≤0.75</td><td>Every visit</td></tr>
+          <tr><td>Reliever Use</td><td>Patient report / pharmacy refill records</td><td>&lt;2 doses/wk; &lt;3 canisters/year</td><td>Every visit</td></tr>
+          <tr><td>Exacerbation Frequency</td><td>Patient history, ED visits, OCS courses</td><td>0 severe exacerbations/year</td><td>Every visit</td></tr>
+          <tr><td>Spirometry (FEV₁, FVC, FEV₁/FVC)</td><td>Standard spirometry</td><td>FEV₁ ≥80% predicted; maintain personal best</td><td>Annually (or at diagnosis, after step change)</td></tr>
+          <tr><td>Peak Expiratory Flow (PEF)</td><td>Home PEF meter (personal best)</td><td>&gt;80% personal best = green zone</td><td>Home daily monitoring where indicated</td></tr>
+          <tr><td>FeNO</td><td>Exhaled nitric oxide analyser</td><td>&lt;25 ppb well-controlled; &gt;50 ppb = uncontrolled T2 inflammation</td><td>Every 3–6 months in specialist care</td></tr>
+          <tr><td>Blood Eosinophils</td><td>FBC differential</td><td>&lt;150 cells/μL (well-controlled); &gt;300 = step-up consideration/biologic</td><td>Every 6–12 months</td></tr>
+          <tr><td>Inhaler Technique</td><td>Observe patient using inhaler ± placebo inhaler</td><td>Correct technique at all critical steps</td><td>Every visit</td></tr>
+          <tr><td>Adherence</td><td>Patient report, refill history, dose counter, FeNO suppression test</td><td>&gt;80% of prescribed doses taken</td><td>Every visit</td></tr>
+          <tr><td>Height (children)</td><td>Stadiometer</td><td>Normal growth velocity</td><td>Every 6 months</td></tr>
+          <tr><td>Blood glucose</td><td>FBG or HbA1c</td><td>Normal range; increased risk with OCS</td><td>If on chronic OCS; baseline + annual</td></tr>
+          <tr><td>Bone density (DEXA)</td><td>DEXA scan</td><td>T-score &gt;−2.5</td><td>At start of OCS; every 2–3 years thereafter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">PEF-Based Written Action Plan — Traffic Light System</div>
+      <table>
+        <thead><tr><th>Zone</th><th>PEF</th><th>Symptoms</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr style="border-left: 4px solid var(--accent3);">
+            <td><span class="pill pill-green">GREEN — Go</span></td>
+            <td>≥80% personal best</td>
+            <td>No symptoms, or minimal; good control</td>
+            <td>Continue regular medications as prescribed</td>
+          </tr>
+          <tr style="border-left: 4px solid var(--warn);">
+            <td><span class="pill pill-yellow">YELLOW — Caution</span></td>
+            <td>50–79% personal best</td>
+            <td>Symptoms present, not resolving with SABA</td>
+            <td>Take SABA q4h; begin OCS if no improvement in 24h; contact GP/pharmacist</td>
+          </tr>
+          <tr style="border-left: 4px solid var(--danger);">
+            <td><span class="pill pill-red">RED — Emergency</span></td>
+            <td>&lt;50% personal best</td>
+            <td>Severe symptoms; SABA not working</td>
+            <td>Take SABA immediately; start OCS; <em>call 999/112/emergency services NOW</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 11: POST-DISCHARGE EVALUATION
+  ========================================================== -->
+  <div class="section" id="discharge">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(63,185,80,0.15)">🏥</div>
+      <h2>Evaluating Clinical Improvement After Discharge</h2>
+      <span class="section-num">11</span>
+    </div>
+
+    <div class="alert alert-yellow">
+      <div class="alert-icon">📌</div>
+      <div><strong>Key timeframes:</strong> Follow-up visit within <em>2–7 days</em> of hospital/ED discharge is strongly recommended (GINA, BTS). Readmission risk is highest in the first 30 days. Pharmacist medication review at discharge and first fill is a critical intervention point.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Pharmacist Discharge Medication Review Checklist</div>
+      <ol class="step-list">
+        <li>Verify correct discharge medications: ICS, ICS-LABA, OCS tapering schedule, reliever (salbutamol)</li>
+        <li>Reconcile medications with pre-admission list — identify any new additions, omissions, or dose changes</li>
+        <li>Confirm the patient understands the OCS tapering schedule — written instructions are essential</li>
+        <li>Observe inhaler technique for each device prescribed — reinforce spacer use with pMDI</li>
+        <li>Check dose counter and prescription supply — ensure sufficient supply before next review</li>
+        <li>Identify and deprescribe any newly introduced asthma-precipitating drugs (NSAIDs, beta-blockers, ACEi)</li>
+        <li>Verify the patient has or has been given a <em>written asthma action plan</em></li>
+        <li>Document SABA reliever issued — flag if excessive use prompted admission</li>
+        <li>Screen for new drug interactions (e.g., macrolide antibiotic prescribed post-admission → theophylline interaction)</li>
+        <li>Counsel on trigger identification and avoidance relevant to this admission</li>
+        <li>Book follow-up appointment with GP or respiratory team within 7 days and confirm patient understands this</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Clinical Parameters to Assess at Follow-up Visit</div>
+        <ul class="bullet-list">
+          <li><strong>Symptom control:</strong> Re-administer ACT or ACQ; compare to pre-admission baseline</li>
+          <li><strong>Reliever use:</strong> Frequency of SABA/ICS-formoterol rescue doses since discharge</li>
+          <li><strong>Nocturnal symptoms:</strong> Sleep disturbance, early morning wheeze</li>
+          <li><strong>Functional capacity:</strong> Return to work/school; exercise tolerance</li>
+          <li><strong>Spirometry:</strong> Repeat FEV₁/FVC — should show ≥12% improvement from exacerbation level</li>
+          <li><strong>PEF:</strong> Compare to personal best — is it improving toward &gt;80%?</li>
+          <li><strong>FeNO:</strong> If persistently elevated after OCS course → assess adherence and ICS dose</li>
+          <li><strong>Blood eosinophils:</strong> Eosinophilia persisting after OCS → consider biologic</li>
+          <li><strong>Weight:</strong> Significant weight gain from OCS course</li>
+          <li><strong>Blood glucose:</strong> Especially in diabetics or pre-diabetics after OCS course</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Indicators of Good Clinical Improvement</div>
+        <ul class="bullet-list">
+          <li>ACT score ≥20 (or improvement ≥3 points from nadir)</li>
+          <li>FEV₁ returned to ≥80% predicted or personal best</li>
+          <li>PEF consistently in green zone (&gt;80% personal best)</li>
+          <li>FeNO &lt;25 ppb (or falling from elevated level)</li>
+          <li>No further OCS courses required post-discharge</li>
+          <li>SABA use &lt;2 times per week</li>
+          <li>No nocturnal awakenings from asthma</li>
+          <li>Able to resume normal daily activities, work, or school</li>
+          <li>Blood eosinophils normalising (if elevated at admission)</li>
+          <li>No ED re-presentation or unplanned GP visit within 30 days</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Identifying & Addressing Causes of Exacerbation (Post-Discharge Review)</div>
+      <table>
+        <thead><tr><th>Possible Cause</th><th>Assessment</th><th>Pharmacist Intervention</th></tr></thead>
+        <tbody>
+          <tr><td>Poor adherence to ICS</td><td>Refill history, dose counter, FeNO suppression test, patient interview</td><td>Simplify regimen, fixed-dose combination, motivational interviewing, address barriers (cost, side effects, beliefs)</td></tr>
+          <tr><td>Incorrect inhaler technique</td><td>Observe technique using placebo inhaler; use teach-back</td><td>Re-educate; switch device if technique persistently poor; refer to asthma nurse/pharmacist specialist</td></tr>
+          <tr><td>Drug-triggered exacerbation</td><td>Medication reconciliation, new prescriptions since last visit</td><td>Identify offending drug (NSAID, beta-blocker, ACEi); recommend alternative to prescriber</td></tr>
+          <tr><td>Viral trigger (most common)</td><td>History of preceding URTI</td><td>Ensure patient has written action plan for viral episodes — pre-emptive ICS quadrupling or OCS course</td></tr>
+          <tr><td>Allergen exposure</td><td>Detailed exposure history; skin prick test if not done</td><td>Allergen avoidance education; referral for allergen immunotherapy if appropriate</td></tr>
+          <tr><td>Step-down too aggressive</td><td>Review recent medication changes — was ICS dose reduced recently?</td><td>Reinstate previous ICS dose; adhere to minimum 3-month stable period before stepping down</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 12: PATIENT EDUCATION
+  ========================================================== -->
+  <div class="section" id="counselling">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(57,208,196,0.15)">🎓</div>
+      <h2>Patient Education — Pharmacist Counselling Points</h2>
+      <span class="section-num">12</span>
+    </div>
+
+    <div class="alert alert-green">
+      <div class="alert-icon">✅</div>
+      <div><strong>Pharmacist Principle:</strong> Education must be patient-centred, culturally appropriate, and iterative. A single session is insufficient — reinforce at every interaction. Use teach-back to confirm understanding. Provide written materials and/or the written action plan.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Understanding Asthma</div>
+        <ul class="bullet-list">
+          <li>Explain the nature of asthma: a <strong>chronic inflammatory disease</strong> — it cannot be "cured" but can be excellently controlled</li>
+          <li>Distinguish between two types of inflammation: the persistent low-grade kind (controlled by ICS) and the acute kind (relieved by SABA/ICS-formoterol)</li>
+          <li>Explain that airways are constantly inflamed even when feeling well — this is why regular ICS is needed even with no symptoms</li>
+          <li>Show anatomical diagrams of the airway — visual aids improve understanding</li>
+          <li>Address myth: "I'll become dependent on my inhaler" — ICS dependence does not occur; abruptly stopping causes rebound worsening</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Controller vs Reliever — Critical Distinction</div>
+        <ul class="bullet-list">
+          <li><strong>Controller (preventer):</strong> ICS, ICS-LABA — taken regularly every day even when well; works slowly over weeks to reduce inflammation</li>
+          <li><strong>Reliever (rescue):</strong> SABA or ICS-formoterol (MART) — for symptoms only; works within minutes</li>
+          <li>Never skip the controller because you "feel fine" — that means it's working</li>
+          <li>Frequent reliever use means the controller is not doing its job — contact your pharmacist/GP</li>
+          <li>Using a reliever ≥2 times/week is a sign of poor control — needs step-up, not just more reliever</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Inhaler Technique — Device-Specific Counselling</div>
+      <table>
+        <thead><tr><th>Device</th><th>Key Technique Steps</th><th>Common Errors</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>pMDI (pressurised MDI)</strong></td>
+            <td>Shake 5×, remove cap, exhale away from inhaler, seal lips, press and inhale slowly and deeply over 3–5 s, hold 10 s</td>
+            <td>Not shaking; inhaling too fast; pressing before inhaling; not holding breath; multiple puffs in rapid succession</td>
+          </tr>
+          <tr>
+            <td><strong>pMDI + Spacer</strong></td>
+            <td>Shake, fire into spacer, inhale slowly (5–6 tidal breaths for children, one slow breath for adults), hold 10 s; clean spacer monthly</td>
+            <td>Not firing before inhaling; using cracked/faulty spacer; not cleaning spacer (electrostatic charge reduces delivery)</td>
+          </tr>
+          <tr>
+            <td><strong>DPI (Turbuhaler, Ellipta, Diskus, Accuhaler, Handihaler)</strong></td>
+            <td>Load dose, exhale away from device, seal tightly, inhale forcefully and deeply, hold 5–10 s. Do NOT exhale into device (moisture destroys dose)</td>
+            <td>Inhaling too slowly (DPIs require inspiratory force &gt;30–60 L/min); exhaling into device; not loading correctly; tilting Turbuhaler</td>
+          </tr>
+          <tr>
+            <td><strong>Soft Mist Inhaler (Respimat)</strong></td>
+            <td>Rotate base, open cap, exhale, close lips around mouthpiece (do NOT block air vents), press dose button and inhale slowly for 3 s, hold 10 s</td>
+            <td>Blocking air vents; inhaling too fast; not pressing button fully before inhaling</td>
+          </tr>
+          <tr>
+            <td><strong>Nebuliser</strong></td>
+            <td>Fill with prescribed volume; normal tidal breathing through mouthpiece/mask; continue until spitting occurs</td>
+            <td>Using eye mask for nebulising (risk of ocular complications with ipratropium); not cleaning equipment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Written Asthma Action Plan — Key Components</div>
+        <ul class="bullet-list">
+          <li>Patient's <strong>personal best PEF</strong> value (green zone benchmark)</li>
+          <li><strong>Green zone actions</strong> (&gt;80% PB) — continue regular medications</li>
+          <li><strong>Yellow zone actions</strong> (50–80% PB) — start rescue medications, when to add OCS, when to call GP</li>
+          <li><strong>Red zone actions</strong> (&lt;50% PB) — emergency SABA, call ambulance, do NOT drive self to hospital</li>
+          <li>List of regular medications with doses and timing</li>
+          <li>Trigger list personalised for that patient</li>
+          <li>Emergency contact numbers (GP, asthma specialist, emergency services)</li>
+          <li>Review date for action plan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Adherence Counselling</div>
+        <ul class="bullet-list">
+          <li>Identify barriers: <strong>intentional</strong> (beliefs, side effect concerns) vs <strong>unintentional</strong> (forgetting, cost, poor technique)</li>
+          <li>Link ICS use to a daily routine: brushing teeth, breakfast</li>
+          <li>Dose counters help track whether doses were taken</li>
+          <li>Cost: generic ICS available; discuss formulary options, prescription prepayment</li>
+          <li>Motivational interviewing: explore patient's own goals and fears — link medication adherence to their priorities</li>
+          <li>Reassure about ICS safety: correct inhaler technique prevents most side effects; systemic absorption is minimal at recommended doses</li>
+          <li>Phone apps (e.g., AsthmaMD, MyAsthma) for reminders, PEF logging, symptom tracking</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Over-the-Counter Considerations for Asthma Patients</div>
+      <ul class="bullet-list">
+        <li><strong>NSAIDs / Aspirin:</strong> Advise to use paracetamol instead; if patient has AERD (aspirin-exacerbated disease), counsel strictly. If NSAIDs needed, document and monitor</li>
+        <li><strong>Decongestants (pseudoephedrine, phenylephrine):</strong> May provide relief for allergic rhinitis trigger; acceptable but use with caution in cardiovascular disease</li>
+        <li><strong>Antihistamines:</strong> Loratadine, cetirizine for allergic rhinitis (reduces one trigger) — safe in asthma</li>
+        <li><strong>Herbal products:</strong> Echinacea (can worsen atopy), ginkgo biloba (may precipitate bronchospasm in some), high-dose vitamin C supplements (occasionally helpful for EIB — limited evidence)</li>
+        <li><strong>Cough syrups:</strong> Many contain NSAIDs, alcohol, sulfites, or menthol — review ingredients carefully</li>
+        <li><strong>Propranolol (OTC in some countries):</strong> Absolute contraindication in asthma</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 13: SPECIAL POPULATIONS
+  ========================================================== -->
+  <div class="section" id="special">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(227,168,51,0.15)">👥</div>
+      <h2>Special Populations</h2>
+      <span class="section-num">13</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Pregnancy</div>
+        <ul class="bullet-list">
+          <li>Asthma worsens in ~1/3, improves in ~1/3, unchanged in ~1/3 of pregnancies</li>
+          <li>Poorly controlled asthma → preterm birth, IUGR, pre-eclampsia — <em>more dangerous than ICS use</em></li>
+          <li>ICS are <strong>safe throughout pregnancy</strong> (budesonide has most safety data)</li>
+          <li>Salbutamol safe as reliever; use lowest effective dose for the shortest time</li>
+          <li>OCS: use if needed for exacerbation; associated with cleft palate risk (first trimester) but benefits outweigh risks in severe asthma</li>
+          <li>Montelukast: limited data; generally avoid unless benefit clearly outweighs risk; continue if well-controlled on it before pregnancy</li>
+          <li>Biologics: insufficient data in pregnancy — generally withheld unless severe and high-risk; omalizumab has most data</li>
+          <li>Do NOT step down during pregnancy; step-down only postpartum</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Paediatrics</div>
+        <ul class="bullet-list">
+          <li>Children &lt;5 years: wheeze is often viral-triggered; diagnosis of asthma is clinical (spirometry unreliable &lt;5 yrs)</li>
+          <li>Spacer with face mask for children &lt;3 years; spacer with mouthpiece for 3–5 years</li>
+          <li>Growth monitoring mandatory on ICS — low-dose ICS minimally affects growth; benefit &gt;&gt; risk</li>
+          <li>cACT validated for 4–11 years; GINA questionnaire for &lt;4 years (parent-reported)</li>
+          <li>ICS dose equivalence in children (5–11 yrs): Low = BDP 100–200 mcg/day; Medium = 200–400 mcg/day</li>
+          <li>Montelukast has neuropsychiatric warning — weigh carefully; not first-line unless rhinitis comorbidity</li>
+          <li>Biologics generally available from ≥6 years (mepolizumab, omalizumab) — check individual product licences</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Elderly</div>
+        <ul class="bullet-list">
+          <li>Under-diagnosed (wheeze attributed to COPD or cardiac disease); may coexist with COPD (ACO)</li>
+          <li>Reduced inspiratory flow → prefer pMDI with spacer over DPI; breath-actuated inhalers (Autohaler) useful if co-ordination poor</li>
+          <li>Higher risk of steroid-related complications: osteoporosis, DM, cataract — monitor more closely</li>
+          <li>Polypharmacy risk: screen for beta-blockers (eye drops, cardiology prescriptions), NSAIDs (arthritis treatment)</li>
+          <li>Cognitive impairment → simplify regimen; fixed-dose OD inhalers; involve carer in counselling</li>
+          <li>Tiotropium add-on particularly well-studied in older patients</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Occupational Asthma</div>
+        <ul class="bullet-list">
+          <li>Accounts for approximately 10–25% of adult-onset asthma</li>
+          <li>Sensitiser-induced (immunological): isocyanates, flour, latex, wood dust, persulfates, laboratory animals</li>
+          <li>Irritant-induced (non-immunological, e.g., RADS): high-dose chlorine, ammonia exposure</li>
+          <li>Key feature: symptoms worse at work, improve on weekends/holidays — document with PEF monitoring at work and off work</li>
+          <li>Treatment: early removal from exposure is the most important intervention; pharmacotherapy as per standard GINA steps</li>
+          <li>Medicolegal implications — careful documentation; referral to occupational medicine</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Asthma-COPD Overlap (ACO)</div>
+      <table>
+        <thead><tr><th>Feature</th><th>ACO vs Pure Asthma</th><th>Management Implications</th></tr></thead>
+        <tbody>
+          <tr><td>Age</td><td>Usually &gt;40 yrs, heavy smoker or occupational exposure</td><td>Evaluate for LAMA add-on earlier</td></tr>
+          <tr><td>Spirometry</td><td>Persistent airflow limitation (FEV₁/FVC &lt;0.7 post-BD) with some reversibility</td><td>Reversibility does not exclude COPD; &lt;12% reversibility doesn't exclude asthma</td></tr>
+          <tr><td>Inflammation</td><td>Mixed eosinophilic-neutrophilic</td><td>ICS essential; LABA + LAMA combination (triple therapy); biologics if T2 features present</td></tr>
+          <tr><td>Caution</td><td>SABA-only therapy particularly dangerous in ACO</td><td>Must use ICS-LABA; consider LAMA early; spirometric monitoring essential</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Aspirin-Exacerbated Respiratory Disease (AERD / Samter's Triad)</div>
+        <ul class="bullet-list">
+          <li>Triad: asthma + nasal polyps + aspirin/NSAID sensitivity</li>
+          <li>Mechanism: COX-1 inhibition → shifts arachidonic acid metabolism → excess leukotrienes</li>
+          <li>Affects ~10% of adult asthmatics; ~30% with severe asthma</li>
+          <li>Management: strict NSAID avoidance; LTRAs (montelukast, zafirlukast) especially effective here; high-dose ICS-LABA; dupilumab or benralizumab for biologics (benefit in nasal polyps and asthma)</li>
+          <li>Aspirin desensitisation protocol: possible under specialist supervision; daily low-dose aspirin post-desensitisation reduces polyp recurrence and asthma attacks</li>
+          <li><strong>Safe alternatives:</strong> paracetamol (≤1 g dose), selective COX-2 inhibitors (celecoxib at low dose — usually tolerated)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Exercise-Induced Bronchoconstriction (EIB)</div>
+        <ul class="bullet-list">
+          <li>Affects up to 90% of asthmatics; also occurs without asthma (&quot;isolated EIB&quot;)</li>
+          <li>Mechanism: osmotic — airway cooling and drying during mouth-breathing exercise → mast cell degranulation</li>
+          <li>FEV₁ fall ≥10% post-exercise challenge confirms diagnosis</li>
+          <li><strong>Pre-exercise SABA:</strong> salbutamol 200 mcg 15 min before exercise — most effective; tachyphylaxis with daily use</li>
+          <li><strong>Regular ICS:</strong> addresses underlying inflammation, reduces EIB frequency — first-line for persistent EIB</li>
+          <li><strong>Montelukast:</strong> effective for EIB, especially in athletes; no tolerance develops</li>
+          <li>Advise warm-up period (reduces refractory period response); wear scarf or mask in cold weather; nasal breathing</li>
+          <li>Short-acting cromoglicate: less effective; useful as alternative pre-treatment</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="alert alert-red">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <strong>Emergency — When to Call Ambulance (Counsel All Patients):</strong><br>
+        SABA not relieving symptoms within 15–20 minutes · Difficulty walking or talking due to breathlessness · Lips or fingernails turning blue · Confusion or drowsiness · PEF &lt;50% personal best despite reliever · Prior history of near-fatal/brittle asthma with any acute deterioration
+      </div>
+    </div>
+
+    <div class="alert alert-blue">
+      <div class="alert-icon">📚</div>
+      <div>
+        <strong>Key Guidelines & Resources for Pharmacists:</strong><br>
+        GINA (Global Initiative for Asthma) — gina.asthma.org (updated annually) · BTS/SIGN British Guideline on Asthma (updated 2024) · NAEPP Expert Panel Report (EPR-4) — US National Asthma Education and Prevention Program · NICE guideline NG80 (UK) · SIGN 158 · ERS/ATS Severe Asthma guidelines · Asthma UK / Asthma + Lung UK — for patient resources
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px;">
+    <p class="footnote">This document is intended as a clinical reference for qualified healthcare professionals, particularly pharmacists, and does not replace individual clinical judgement, local formulary guidelines, or current prescribing information. Always consult current product SmPCs and local institutional protocols. Prepared with reference to GINA 2024, BTS/SIGN 2024, NAEPP EPR-4, NICE NG80, and current primary literature.</p>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
